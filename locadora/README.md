@@ -1,6 +1,6 @@
 # Domínio: Locadora
 
-API REST para o domínio de locadora de filmes e séries. Cada par de alunos implementa dois CRUDs: um **simples** (entidade base) e um **avançado** (com relacionamento FK para o CRUD simples do mesmo par).
+API REST para o domínio de locadora de veículos. Cada aluno implementa dois CRUDs: um **simples** (entidade base) e um **avançado** (com relacionamento FK para o CRUD simples do mesmo aluno).
 
 **Swagger (documentação interativa):** https://api.franciscosensaulas.com/swagger/locadora
 
@@ -10,33 +10,33 @@ API REST para o domínio de locadora de filmes e séries. Cada par de alunos imp
 
 ## Aluno 1
 
-### CRUD Simples: Gêneros
+### CRUD Simples: Categorias
 
-Gêneros cinematográficos (Ação, Comédia, Drama, etc.).
+Categorias de veículos (Sedan, SUV, Hatch, Pickup, etc.).
 
-**Rota base:** `/api/v1/locadora/generos`
+**Rota base:** `/api/v1/locadora/categorias`
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| `GET` | `/generos` | Lista todos os gêneros |
-| `GET` | `/generos/{id}` | Busca um gênero pelo ID |
-| `POST` | `/generos` | Cadastra um novo gênero |
-| `PUT` | `/generos/{id}` | Atualiza um gênero existente |
-| `DELETE` | `/generos/{id}` | Remove um gênero |
+| `GET` | `/categorias` | Lista todas as categorias |
+| `GET` | `/categorias/{id}` | Busca uma categoria pelo ID |
+| `POST` | `/categorias` | Cadastra uma nova categoria |
+| `PUT` | `/categorias/{id}` | Atualiza uma categoria existente |
+| `DELETE` | `/categorias/{id}` | Remove uma categoria |
 
 **Campos:**
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
 | `id` | número | — | Gerado automaticamente |
-| `nome` | texto | sim | Nome do gênero |
-| `descricao` | texto | não | Descrição do gênero |
+| `nome` | texto | sim | Nome da categoria |
+| `descricao` | texto | não | Descrição da categoria |
 
-**Exemplo — POST `/generos`:**
+**Exemplo — POST `/categorias`:**
 ```json
 {
-  "nome": "Ação",
-  "descricao": "Filmes com cenas de luta e aventura"
+  "nome": "SUV",
+  "descricao": "Veículos utilitários esportivos"
 }
 ```
 
@@ -44,43 +44,43 @@ Gêneros cinematográficos (Ação, Comédia, Drama, etc.).
 ```json
 {
   "id": 1,
-  "nome": "Ação",
-  "descricao": "Filmes com cenas de luta e aventura"
+  "nome": "SUV",
+  "descricao": "Veículos utilitários esportivos"
 }
 ```
 
 ---
 
-### CRUD Avançado: Filmes *(FK → Gênero)*
+### CRUD Avançado: Veículos *(FK → Categoria)*
 
-Catálogo de filmes, cada um classificado com um gênero.
+Veículos disponíveis para locação, cada um classificado com uma categoria.
 
-**Rota base:** `/api/v1/locadora/filmes`
+**Rota base:** `/api/v1/locadora/veiculos`
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| `GET` | `/filmes` | Lista todos os filmes (inclui dados do gênero) |
-| `GET` | `/filmes/{id}` | Busca um filme pelo ID (inclui dados do gênero) |
-| `POST` | `/filmes` | Cadastra um novo filme |
-| `PUT` | `/filmes/{id}` | Atualiza um filme existente |
-| `DELETE` | `/filmes/{id}` | Remove um filme |
+| `GET` | `/veiculos` | Lista todos os veículos (inclui dados da categoria) |
+| `GET` | `/veiculos/{id}` | Busca um veículo pelo ID (inclui dados da categoria) |
+| `POST` | `/veiculos` | Cadastra um novo veículo |
+| `PUT` | `/veiculos/{id}` | Atualiza um veículo existente |
+| `DELETE` | `/veiculos/{id}` | Remove um veículo |
 
 **Campos:**
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
 | `id` | número | — | Gerado automaticamente |
-| `titulo` | texto | sim | Título do filme |
-| `ano` | número | sim | Ano de lançamento |
-| `generoId` | número | não | ID do gênero relacionado |
-| `genero` | objeto | — | Dados completos do gênero (somente na resposta) |
+| `modelo` | texto | sim | Modelo do veículo |
+| `ano` | número | sim | Ano de fabricação |
+| `categoriaId` | número | não | ID da categoria relacionada |
+| `categoria` | objeto | — | Dados completos da categoria (somente na resposta) |
 
-**Exemplo — POST `/filmes`:**
+**Exemplo — POST `/veiculos`:**
 ```json
 {
-  "titulo": "Matrix",
-  "ano": 1999,
-  "generoId": 1
+  "modelo": "Tracker",
+  "ano": 2024,
+  "categoriaId": 1
 }
 ```
 
@@ -88,22 +88,117 @@ Catálogo de filmes, cada um classificado com um gênero.
 ```json
 {
   "id": 1,
-  "titulo": "Matrix",
-  "ano": 1999,
-  "generoId": 1,
-  "genero": {
+  "modelo": "Tracker",
+  "ano": 2024,
+  "categoriaId": 1,
+  "categoria": {
     "id": 1,
-    "nome": "Ação",
-    "descricao": "Filmes com cenas de luta e aventura"
+    "nome": "SUV",
+    "descricao": "Veículos utilitários esportivos"
   }
 }
 ```
 
-> **Dica:** cadastre primeiro um gênero e use o `id` retornado como `generoId` ao cadastrar o filme.
+> **Dica:** cadastre primeiro uma categoria e use o `id` retornado como `categoriaId` ao cadastrar o veículo.
 
 ---
 
 ## Aluno 2
+
+### CRUD Simples: Marcas
+
+Marcas de veículos cadastradas na locadora.
+
+**Rota base:** `/api/v1/locadora/marcas`
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `GET` | `/marcas` | Lista todas as marcas |
+| `GET` | `/marcas/{id}` | Busca uma marca pelo ID |
+| `POST` | `/marcas` | Cadastra uma nova marca |
+| `PUT` | `/marcas/{id}` | Atualiza uma marca existente |
+| `DELETE` | `/marcas/{id}` | Remove uma marca |
+
+**Campos:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|-------|------|-------------|-----------|
+| `id` | número | — | Gerado automaticamente |
+| `nome` | texto | sim | Nome da marca |
+| `paisOrigem` | texto | sim | País de origem da marca |
+
+**Exemplo — POST `/marcas`:**
+```json
+{
+  "nome": "Toyota",
+  "paisOrigem": "Japão"
+}
+```
+
+**Exemplo — resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Toyota",
+  "paisOrigem": "Japão"
+}
+```
+
+---
+
+### CRUD Avançado: Modelos *(FK → Marca)*
+
+Modelos de veículos, vinculados a uma marca.
+
+**Rota base:** `/api/v1/locadora/modelos`
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `GET` | `/modelos` | Lista todos os modelos (inclui dados da marca) |
+| `GET` | `/modelos/{id}` | Busca um modelo pelo ID (inclui dados da marca) |
+| `POST` | `/modelos` | Cadastra um novo modelo |
+| `PUT` | `/modelos/{id}` | Atualiza um modelo existente |
+| `DELETE` | `/modelos/{id}` | Remove um modelo |
+
+**Campos:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|-------|------|-------------|-----------|
+| `id` | número | — | Gerado automaticamente |
+| `nome` | texto | sim | Nome do modelo |
+| `anoLancamento` | número | sim | Ano de lançamento do modelo |
+| `marcaId` | número | não | ID da marca relacionada |
+| `marca` | objeto | — | Dados completos da marca (somente na resposta) |
+
+**Exemplo — POST `/modelos`:**
+```json
+{
+  "nome": "Corolla",
+  "anoLancamento": 2024,
+  "marcaId": 1
+}
+```
+
+**Exemplo — resposta GET:**
+```json
+{
+  "id": 1,
+  "nome": "Corolla",
+  "anoLancamento": 2024,
+  "marcaId": 1,
+  "marca": {
+    "id": 1,
+    "nome": "Toyota",
+    "paisOrigem": "Japão"
+  }
+}
+```
+
+> **Dica:** cadastre primeiro uma marca e use o `id` retornado como `marcaId` ao cadastrar o modelo.
+
+---
+
+## Aluno 3
 
 ### CRUD Simples: Clientes
 
@@ -135,11 +230,20 @@ Clientes cadastrados na locadora.
 }
 ```
 
+**Exemplo — resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Maria Silva",
+  "cpf": "123.456.789-00"
+}
+```
+
 ---
 
 ### CRUD Avançado: Locações *(FK → Cliente)*
 
-Registra as locações realizadas por clientes.
+Registra as locações de veículos realizadas por clientes.
 
 **Rota base:** `/api/v1/locadora/locacoes`
 
@@ -170,143 +274,117 @@ Registra as locações realizadas por clientes.
 }
 ```
 
----
-
-## Aluno 3
-
-### CRUD Simples: Planos
-
-Planos de assinatura disponíveis na locadora.
-
-**Rota base:** `/api/v1/locadora/planos`
-
-| Método | Rota | Descrição |
-|--------|------|-----------|
-| `GET` | `/planos` | Lista todos os planos |
-| `GET` | `/planos/{id}` | Busca um plano pelo ID |
-| `POST` | `/planos` | Cadastra um novo plano |
-| `PUT` | `/planos/{id}` | Atualiza um plano existente |
-| `DELETE` | `/planos/{id}` | Remove um plano |
-
-**Campos:**
-
-| Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
-| `id` | número | — | Gerado automaticamente |
-| `nome` | texto | sim | Nome do plano (ex: Básico, Premium) |
-| `preco` | decimal | sim | Preço mensal do plano |
-
-**Exemplo — POST `/planos`:**
+**Exemplo — resposta GET:**
 ```json
 {
-  "nome": "Premium",
-  "preco": 39.90
+  "id": 1,
+  "dataLocacao": "2026-04-01T00:00:00",
+  "dataDevolucao": "2026-04-03T00:00:00",
+  "clienteId": 1,
+  "cliente": {
+    "id": 1,
+    "nome": "Maria Silva",
+    "cpf": "123.456.789-00"
+  }
 }
 ```
 
----
-
-### CRUD Avançado: Assinaturas *(FK → Plano)*
-
-Assinaturas ativas, vinculadas a um plano.
-
-**Rota base:** `/api/v1/locadora/assinaturas`
-
-| Método | Rota | Descrição |
-|--------|------|-----------|
-| `GET` | `/assinaturas` | Lista todas as assinaturas (inclui dados do plano) |
-| `GET` | `/assinaturas/{id}` | Busca uma assinatura pelo ID (inclui dados do plano) |
-| `POST` | `/assinaturas` | Cadastra uma nova assinatura |
-| `PUT` | `/assinaturas/{id}` | Atualiza uma assinatura existente |
-| `DELETE` | `/assinaturas/{id}` | Remove uma assinatura |
-
-**Campos:**
-
-| Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
-| `id` | número | — | Gerado automaticamente |
-| `dataInicio` | data/hora | sim | Data de início da assinatura (ISO 8601) |
-| `dataFim` | data/hora | sim | Data de encerramento (ISO 8601) |
-| `planoId` | número | não | ID do plano relacionado |
-| `plano` | objeto | — | Dados completos do plano (somente na resposta) |
-
-**Exemplo — POST `/assinaturas`:**
-```json
-{
-  "dataInicio": "2026-04-01T00:00:00",
-  "dataFim": "2027-04-01T00:00:00",
-  "planoId": 1
-}
-```
+> **Dica:** cadastre primeiro um cliente e use o `id` retornado como `clienteId` ao cadastrar a locação.
 
 ---
 
 ## Aluno 4
 
-### CRUD Simples: Atores
+### CRUD Simples: Filiais
 
-Atores registrados no catálogo da locadora.
+Filiais da locadora de veículos.
 
-**Rota base:** `/api/v1/locadora/atores`
+**Rota base:** `/api/v1/locadora/filiais`
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| `GET` | `/atores` | Lista todos os atores |
-| `GET` | `/atores/{id}` | Busca um ator pelo ID |
-| `POST` | `/atores` | Cadastra um novo ator |
-| `PUT` | `/atores/{id}` | Atualiza um ator existente |
-| `DELETE` | `/atores/{id}` | Remove um ator |
+| `GET` | `/filiais` | Lista todas as filiais |
+| `GET` | `/filiais/{id}` | Busca uma filial pelo ID |
+| `POST` | `/filiais` | Cadastra uma nova filial |
+| `PUT` | `/filiais/{id}` | Atualiza uma filial existente |
+| `DELETE` | `/filiais/{id}` | Remove uma filial |
 
 **Campos:**
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
 | `id` | número | — | Gerado automaticamente |
-| `nome` | texto | sim | Nome do ator |
-| `nacionalidade` | texto | sim | País de origem |
+| `nome` | texto | sim | Nome da filial |
+| `endereco` | texto | sim | Endereço da filial |
 
-**Exemplo — POST `/atores`:**
+**Exemplo — POST `/filiais`:**
 ```json
 {
-  "nome": "Keanu Reeves",
-  "nacionalidade": "Canadense"
+  "nome": "Filial Centro",
+  "endereco": "Rua Principal, 100"
+}
+```
+
+**Exemplo — resposta:**
+```json
+{
+  "id": 1,
+  "nome": "Filial Centro",
+  "endereco": "Rua Principal, 100"
 }
 ```
 
 ---
 
-### CRUD Avançado: Séries *(FK → Ator Principal)*
+### CRUD Avançado: Reservas *(FK → Filial)*
 
-Séries do catálogo, com indicação do ator principal.
+Reservas de veículos, vinculadas a uma filial.
 
-**Rota base:** `/api/v1/locadora/series`
+**Rota base:** `/api/v1/locadora/reservas`
 
 | Método | Rota | Descrição |
 |--------|------|-----------|
-| `GET` | `/series` | Lista todas as séries (inclui dados do ator principal) |
-| `GET` | `/series/{id}` | Busca uma série pelo ID (inclui dados do ator principal) |
-| `POST` | `/series` | Cadastra uma nova série |
-| `PUT` | `/series/{id}` | Atualiza uma série existente |
-| `DELETE` | `/series/{id}` | Remove uma série |
+| `GET` | `/reservas` | Lista todas as reservas (inclui dados da filial) |
+| `GET` | `/reservas/{id}` | Busca uma reserva pelo ID (inclui dados da filial) |
+| `POST` | `/reservas` | Cadastra uma nova reserva |
+| `PUT` | `/reservas/{id}` | Atualiza uma reserva existente |
+| `DELETE` | `/reservas/{id}` | Remove uma reserva |
 
 **Campos:**
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
 | `id` | número | — | Gerado automaticamente |
-| `titulo` | texto | sim | Título da série |
-| `temporadas` | número | sim | Número de temporadas |
-| `atorPrincipalId` | número | não | ID do ator principal relacionado |
-| `atorPrincipal` | objeto | — | Dados completos do ator (somente na resposta) |
+| `dataReserva` | data/hora | sim | Data da reserva (ISO 8601) |
+| `dataRetirada` | data/hora | sim | Data prevista de retirada (ISO 8601) |
+| `filialId` | número | não | ID da filial relacionada |
+| `filial` | objeto | — | Dados completos da filial (somente na resposta) |
 
-**Exemplo — POST `/series`:**
+**Exemplo — POST `/reservas`:**
 ```json
 {
-  "titulo": "Breaking Bad",
-  "temporadas": 5,
-  "atorPrincipalId": 1
+  "dataReserva": "2026-04-01T00:00:00",
+  "dataRetirada": "2026-04-05T00:00:00",
+  "filialId": 1
 }
 ```
+
+**Exemplo — resposta GET:**
+```json
+{
+  "id": 1,
+  "dataReserva": "2026-04-01T00:00:00",
+  "dataRetirada": "2026-04-05T00:00:00",
+  "filialId": 1,
+  "filial": {
+    "id": 1,
+    "nome": "Filial Centro",
+    "endereco": "Rua Principal, 100"
+  }
+}
+```
+
+> **Dica:** cadastre primeiro uma filial e use o `id` retornado como `filialId` ao cadastrar a reserva.
 
 ---
 
@@ -315,9 +393,9 @@ Séries do catálogo, com indicação do ator principal.
 O CRUD avançado possui um campo `[entidade]Id` que aponta para o registro da entidade simples. Ao buscar (GET) registros do avançado, a API retorna automaticamente os dados completos da entidade relacionada dentro do campo `[entidade]` (objeto aninhado).
 
 **Fluxo recomendado no front-end:**
-1. Buscar lista do CRUD simples → ex: `GET /generos`
+1. Buscar lista do CRUD simples → ex: `GET /categorias`
 2. Exibir num `<select>` para o usuário escolher
-3. Enviar o `id` selecionado como `generoId` no POST/PUT do avançado
+3. Enviar o `id` selecionado como `categoriaId` no POST/PUT do avançado
 
 ---
 
